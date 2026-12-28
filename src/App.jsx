@@ -1,23 +1,33 @@
+import Navbar from './components/Navbar.jsx';
+import Header from './components/Header.jsx';
+import List from './components/List.jsx';
 import './index.css';
 
-function App() {
+export default function App() {
+  const names = ['Marco', 'Giulia', 'Luca', 'Elena'];
+
   return (
     <>
-      <h1 className="title">Benvenuto in React</h1>
+      <Navbar />
+      <Header title="Benvenuto in React" />
 
-      <div className="field-group">
-        <label htmlFor="username" className="input-label">
-          Nome utente
-        </label>
-        <input
-          id="username"
-          type="text"
-          className="text-input"
-          placeholder="Scrivi il tuo nome..."
-        />
-      </div>
+      <main className="content">
+        <h2 className="title">Selfwork Componenti React</h2>
+
+        <div className="field-group">
+          <label htmlFor="username" className="input-label">
+            Nome utente
+          </label>
+          <input
+            id="username"
+            type="text"
+            className="text-input"
+            placeholder="Scrivi il tuo nome..."
+          />
+        </div>
+
+        <List items={names} />
+      </main>
     </>
   );
 }
-
-export default App;
