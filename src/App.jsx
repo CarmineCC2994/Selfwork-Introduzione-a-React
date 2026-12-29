@@ -1,6 +1,8 @@
 import Navbar from './components/Navbar.jsx';
 import Header from './components/Header.jsx';
 import List from './components/List.jsx';
+import Counter from './components/Counter.jsx';
+import Form from './components/Form.jsx';
 import './index.css';
 
 export default function App() {
@@ -12,7 +14,7 @@ export default function App() {
       <Header title="Benvenuto in React" />
 
       <main className="content">
-        <h2 className="title">Selfwork Componenti React</h2>
+        <h2 className="title">Selfwork State Management</h2>
 
         <div className="field-group">
           <label htmlFor="username" className="input-label">
@@ -27,6 +29,8 @@ export default function App() {
         </div>
 
         <List items={names} />
+        <Counter />
+        <Form />
       </main>
     </>
   );
