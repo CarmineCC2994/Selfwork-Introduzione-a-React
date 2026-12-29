@@ -28,7 +28,12 @@ export default function App() {
           />
         </div>
 
-        <List items={names} />
+        <List>
+          {names.map((name, index) => (
+            <List.Item key={index}>{name}</List.Item>
+          ))}
+        </List>
+
         <Counter />
         <Form />
       </main>

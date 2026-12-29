@@ -1,5 +1,21 @@
 import { useState } from 'react';
 
+function ResultCard({ children }) {
+  return <div className="result-card">{children}</div>;
+}
+
+ResultCard.Title = function ResultCardTitle({ children }) {
+  return <h3>{children}</h3>;
+};
+
+ResultCard.Field = function ResultCardField({ label, value }) {
+  return (
+    <p>
+      <strong>{label}:</strong> {value}
+    </p>
+  );
+};
+
 export default function Form() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -54,11 +70,11 @@ export default function Form() {
       </form>
 
       {submittedData && (
-        <div className="result-card">
-          <h3>Dati inviati</h3>
-          <p><strong>Nome:</strong> {submittedData.name}</p>
-          <p><strong>Email:</strong> {submittedData.email}</p>
-        </div>
+        <ResultCard>
+          <ResultCard.Title>Dati inviati</ResultCard.Title>
+          <ResultCard.Field label="Nome" value={submittedData.name} />
+          <ResultCard.Field label="Email" value={submittedData.email} />
+        </ResultCard>
       )}
     </section>
   );
